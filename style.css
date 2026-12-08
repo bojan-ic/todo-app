@@ -9,6 +9,23 @@
   --purple-600: #7660bd;
   --text: #3b3558;
   --muted: #8f89a8;
+  --surface: #ffffff;
+  --panel-blue: rgba(214, 229, 250, 0.9);
+  --panel-purple: rgba(222, 211, 247, 0.9);
+  --shadow: rgba(118, 96, 189, 0.12);
+}
+
+html[data-theme="dark"] {
+  --bg: #17151f;
+  --blue-100: #353b5c;
+  --purple-100: #3a3360;
+  --purple-300: #5a4d8c;
+  --text: #e6e2f5;
+  --muted: #9b95b5;
+  --surface: #26233a;
+  --panel-blue: rgba(40, 46, 76, 0.9);
+  --panel-purple: rgba(48, 40, 76, 0.9);
+  --shadow: rgba(0, 0, 0, 0.4);
 }
 
 * { box-sizing: border-box; }
@@ -37,7 +54,7 @@ h1 { text-align: center; color: var(--purple-500); }
   padding: 0.6rem 0.8rem;
   font-size: 1rem;
   color: var(--text);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--purple-300);
   border-radius: 8px;
 }
@@ -70,10 +87,10 @@ button:hover { background: var(--purple-600); }
 
 section {
   padding: 1rem;
-  background: rgba(214, 229, 250, 0.9);
+  background: var(--panel-blue);
   border-radius: 12px;
 }
-section:last-child { background: rgba(222, 211, 247, 0.9); }
+section:last-child { background: var(--panel-purple); }
 
 h2 {
   margin: 0 0 0.8rem;
@@ -91,9 +108,9 @@ li {
   gap: 0.6rem;
   padding: 0.6rem 0.8rem;
   margin-bottom: 0.5rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(118, 96, 189, 0.12);
+  box-shadow: 0 1px 2px var(--shadow);
 }
 
 li span { flex: 1; line-height: 1.4; word-break: break-word; }
@@ -149,3 +166,31 @@ li button.delete:hover { background: var(--blue-100); color: var(--purple-600); 
 }
 
 main { position: relative; z-index: 1; }
+
+#theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--purple-500);
+  border: 1px solid var(--purple-300);
+}
+#theme-toggle:hover { background: var(--blue-100); color: var(--purple-600); }
+#theme-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#theme-toggle .sun { display: none; }
+html[data-theme="dark"] #theme-toggle .sun { display: block; }
+html[data-theme="dark"] #theme-toggle .moon { display: none; }
