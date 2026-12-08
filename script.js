@@ -1,4 +1,5 @@
 const STORAGE_KEY = "todo-tasks";
+const THEME_KEY = "todo-theme";
 
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
@@ -7,6 +8,7 @@ const todoList =document.getElementById("todo-list");
 const doneList = document.getElementById("done-list");
 const todoEmpty = document.getElementById("todo-empty");
 const doneEmpty = document.getElementById("done-empty");
+const themeToggle = document.getElementById("theme-toggle");
 
 let tasks = load();
 
@@ -95,5 +97,23 @@ form.addEventListener("submit", (e) => {
 });
 
 search.addEventListener("input", render);
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+  );
+}
+
+themeToggle.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {}
+});
+
+applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 render();
