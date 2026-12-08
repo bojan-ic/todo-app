@@ -4,6 +4,8 @@ A simple to-do app built with vanilla HTML, CSS and JavaScript. Tasks are saved 
 
 Live demo: https://bojan-ic.github.io/todo-app/
 
+![To Do App screenshot](docs/screenshot.png)
+
 ## About
 
 This is my first exercise in the Building with AI Agents course at Turing College: a small static app built with Claude Code and deployed to GitHub Pages.
