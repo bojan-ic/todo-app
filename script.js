@@ -45,7 +45,16 @@ function render() {
     const del = document.createElement("button");
     del.type = "button";
     del.className = "delete";
-    del.textContent = "Delete";
+    del.setAttribute("aria-label", "Delete task");
+    del.title = "Delete";
+    const ns = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(ns, "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5");
+    icon.append(p);
+    del.append(icon);
     del.addEventListener("click", () => {
       tasks = tasks.filter((t) => t.id !== task.id);
       save();
