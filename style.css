@@ -30,7 +30,9 @@ h1 { text-align: center; color: var(--purple-500); }
 
 #task-form { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
 
-#task-input {
+#search-input { display: block; width: 100%; box-sizing: border-box; margin-bottom: 1.5rem; }
+
+#task-input, #search-input {
   flex: 1;
   padding: 0.6rem 0.8rem;
   font-size: 1rem;
@@ -39,7 +41,7 @@ h1 { text-align: center; color: var(--purple-500); }
   border: 1px solid var(--purple-300);
   border-radius: 8px;
 }
-#task-input:focus {
+#task-input:focus, #search-input:focus {
   outline: none;
   border-color: var(--purple-300);
   box-shadow: 0 0 0 3px var(--purple-100);

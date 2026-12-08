@@ -2,7 +2,8 @@ const STORAGE_KEY = "todo-tasks";
 
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
-const todoList = document.getElementById("todo-list");
+const search = document.getElementById("search-input");
+const todoList =document.getElementById("todo-list");
 const doneList = document.getElementById("done-list");
 const todoEmpty = document.getElementById("todo-empty");
 const doneEmpty = document.getElementById("done-empty");
@@ -25,7 +26,9 @@ function save() {
 function render() {
   todoList.textContent = "";
   doneList.textContent = "";
-  for (const task of tasks) {
+  const query = search.value.trim().toLowerCase();
+  const matches = (t) => t.text.toLowerCase().includes(query);
+  for (const task of tasks.filter(matches)) {
     const li = document.createElement("li");
     li.classList.toggle("done", task.done);
 
@@ -65,13 +68,19 @@ function render() {
     (task.done ? doneList : todoList).append(li);
   }
 
-  const hasTodo = tasks.some((t) => !t.done);
-  const hasDone = tasks.some((t) => t.done);
+  const hasTodo = tasks.some((t) => !t.done && matches(t));
+  const hasDone = tasks.some((t) => t.done && matches(t));
   todoEmpty.hidden = hasTodo;
   doneEmpty.hidden = hasDone;
-  todoEmpty.textContent = tasks.length
-    ? "Add another task to keep the momentum going."
-    : "Add your first task and get started!";
+  if (query) {
+    todoEmpty.textContent = "No matching unfinished tasks.";
+    doneEmpty.textContent = "No matching completed tasks.";
+  } else {
+    todoEmpty.textContent = tasks.length
+      ? "Add another task to keep the momentum going."
+      : "Add your first task and get started!";
+    doneEmpty.textContent = "Finished tasks will show up here.";
+  }
 }
 
 form.addEventListener("submit", (e) => {
@@ -84,5 +93,7 @@ form.addEventListener("submit", (e) => {
   input.value = "";
   input.focus();
 });
+
+search.addEventListener("input", render);
 
 render();
